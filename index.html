@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
+
+  <meta name="theme-color" content="#18241c">
+
+  <meta
+    name="description"
+    content="Mango Arty4 โปรแกรมบัญชีกระสุนบนโทรศัพท์มือถือ"
+  >
+
+  <title>Mango Arty4 โปรแกรมบัญชีกระสุน</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="192x192"
+    href="icon-192.png"
+  >
+
+  <link
+    rel="apple-touch-icon"
+    href="icon-192.png"
+  >
+</head>
+
+<body>
+
+  <!-- ส่วนหัวของแอป -->
+  <header class="app-header">
+
+    <div class="brand">
+
+      <img
+        src="icon-192.png"
+        alt="โลโก้ Mango Arty4"
+        class="app-logo"
+      >
+
+      <div class="brand-text">
+        <h1>Mango Arty4</h1>
+        <p>โปรแกรมบัญชีกระสุน</p>
+      </div>
+
+    </div>
+
+    <div class="app-status">
+      <span class="status-dot"></span>
+      <span>พร้อมใช้งาน</span>
+    </div>
+
+  </header>
+
+
+  <!-- เนื้อหาหลัก -->
+  <main class="app-main">
+
+    <!-- ==================================================
+         หน้าแรก
+    =================================================== -->
+    <section id="homePage" class="page active">
+
+      <article class="welcome-card">
+
+        <div>
+          <p class="small-label">ระบบบันทึกรับ–จ่าย</p>
+          <h2>สรุปข้อมูลวันนี้</h2>
+          <p id="currentDateText">กำลังโหลดวันที่...</p>
+        </div>
+
+        <div class="welcome-icon">📦</div>
+
+      </article>
+
+
+      <!-- กล่องสรุปข้อมูล -->
+      <div class="summary-grid">
+
+        <article class="summary-card receive-summary">
+
+          <div class="summary-icon">↓</div>
+
+          <div>
+            <p>รับเข้าวันนี้</p>
+            <h3 id="todayReceive">0</h3>
+            <span>นัด</span>
+          </div>
+
+        </article>
+
+
+        <article class="summary-card issue-summary">
+
+          <div class="summary-icon">↑</div>
+
+          <div>
+            <p>จ่ายออกวันนี้</p>
+            <h3 id="todayIssue">0</h3>
+            <span>นัด</span>
+          </div>
+
+        </article>
+
+
+        <article class="summary-card balance-summary">
+
+          <div class="summary-icon">▣</div>
+
+          <div>
+            <p>คงเหลือทั้งหมด</p>
+            <h3 id="totalBalance">0</h3>
+            <span>นัด</span>
+          </div>
+
+        </article>
+
+
+        <article class="summary-card type-summary">
+
+          <div class="summary-icon">●</div>
+
+          <div>
+            <p>ชนิดกระสุน</p>
+            <h3 id="totalAmmoTypes">0</h3>
+            <span>ชนิด</span>
+          </div>
+
+        </article>
+
+      </div>
+
+
+      <!-- ปุ่มเพิ่มรายการใหม่ -->
+      <button
+        type="button"
+        id="quickAddButton"
+        class="primary-action-button"
+      >
+
+        <span class="primary-action-icon">＋</span>
+
+        <span class="primary-action-text">
+          <strong>บันทึกรับ–จ่าย</strong>
+          <small>เพิ่มรายการใหม่</small>
+        </span>
+
+      </button>
+
+
+      <!-- รายการล่าสุด -->
+      <section class="content-card">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="small-label">ความเคลื่อนไหว</p>
+            <h2>รายการล่าสุด</h2>
+          </div>
+
+          <button
+            type="button"
+            id="showAllButton"
+            class="text-button"
+          >
+            ดูทั้งหมด
+          </button>
+
+        </div>
+
+
+        <div id="recentTransactionList" class="transaction-list">
+
+          <div class="empty-state">
+            <div class="empty-icon">🗂️</div>
+            <h3>ยังไม่มีข้อมูล</h3>
+            <p>กดปุ่มบันทึกรับ–จ่ายเพื่อเพิ่มรายการแรก</p>
+          </div>
+
+        </div>
+
+      </section>
+
+    </section>
+
+
+    <!-- ==================================================
+         หน้าบันทึกรับ–จ่าย
+    =================================================== -->
+    <section id="formPage" class="page">
+
+      <div class="page-heading">
+
+        <div>
+          <p class="small-label">เพิ่มหรือแก้ไขข้อมูล</p>
+          <h2 id="formTitle">บันทึกรับ–จ่าย</h2>
+        </div>
+
+        <div class="page-heading-icon">📝</div>
+
+      </div>
+
+
+      <form id="transactionForm" class="form-card">
+
+        <!-- เก็บรหัสรายการเมื่อแก้ไข -->
+        <input type="hidden" id="editingId">
+
+
+        <!-- เลือกประเภท -->
+        <div class="transaction-type-selector">
+
+          <label class="transaction-type-option receive-option">
+
+            <input
+              type="radio"
+              name="transactionType"
+              value="รับ"
+              checked
+            >
+
+            <span>รับ</span>
+
+          </label>
+
+
+          <label class="transaction-type-option issue-option">
+
+            <input
+              type="radio"
+              name="transactionType"
+              value="จ่าย"
+            >
+
+            <span>จ่าย</span>
+
+          </label>
+
+        </div>
+
+
+        <!-- วันที่ -->
+        <div class="form-group">
+
+          <label for="transactionDate">
+            วันที่ / เดือน / ปี
+          </label>
+
+          <div class="input-with-icon">
+
+            <span class="field-icon">📅</span>
+
+            <input
+              type="date"
+              id="transactionDate"
+              required
+            >
+
+          </div>
+
+        </div>
+
+
+        <!-- รหัสชนิดกระสุน -->
+        <div class="form-group">
+
+          <label for="ammoCode">
+            รหัสชนิดกระสุน
+          </label>
+
+          <select id="ammoCode" required>
+
+            <option value="">
+              เลือกรหัสชนิดกระสุน
+            </option>
+
+            <option value="HE">HE</option>
+            <option value="WP">WP</option>
+            <option value="ILLUM">ILLUM</option>
+            <option value="SMK">SMK</option>
+            <option value="HEAT">HEAT</option>
+            <option value="OTHER">ชนิดอื่น</option>
+
+          </select>
+
+        </div>
+
+
+        <!-- ชื่อกระสุน -->
+        <div class="form-group">
+
+          <label for="ammoName">
+            ชื่อกระสุน
+          </label>
+
+          <input
+            type="text"
+            id="ammoName"
+            placeholder="ตัวอย่าง กระสุนระเบิด"
+            autocomplete="off"
+            required
+          >
+
+        </div>
+
+
+        <!-- ขนาด -->
+        <div class="form-group">
+
+          <label for="ammoSize">
+            ขนาด
+          </label>
+
+          <select id="ammoSize" required>
+
+            <option value="">
+              เลือกขนาด
+            </option>
+
+            <option value="155 mm">155 mm</option>
+            <option value="105 mm">105 mm</option>
+            <option value="81 mm">81 mm</option>
+            <option value="60 mm">60 mm</option>
+            <option value="อื่น ๆ">อื่น ๆ</option>
+
+          </select>
+
+        </div>
+
+
+        <!-- เลขล็อต -->
+        <div class="form-group">
+
+          <label for="lotNumber">
+            เลขล็อต
+          </label>
+
+          <input
+            type="text"
+            id="lotNumber"
+            placeholder="ตัวอย่าง HE-001"
+            autocomplete="off"
+            required
+          >
+
+        </div>
+
+
+        <!-- จำนวน -->
+        <div class="form-group">
+
+          <label for="quantity">
+            จำนวน
+          </label>
+
+          <div class="quantity-control">
+
+            <button
+              type="button"
+              id="decreaseQuantityButton"
+              class="quantity-button"
+              aria-label="ลดจำนวน"
+            >
+              −
+            </button>
+
+            <input
+              type="number"
+              id="quantity"
+              min="1"
+              step="1"
+              value="1"
+              inputmode="numeric"
+              required
+            >
+
+            <button
+              type="button"
+              id="increaseQuantityButton"
+              class="quantity-button"
+              aria-label="เพิ่มจำนวน"
+            >
+              ＋
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- ผู้บันทึก -->
+        <div class="form-group">
+
+          <label for="recorderName">
+            ผู้บันทึก
+          </label>
+
+          <input
+            type="text"
+            id="recorderName"
+            placeholder="กรอกชื่อผู้บันทึก"
+            autocomplete="name"
+            required
+          >
+
+        </div>
+
+
+        <!-- หมายเหตุ -->
+        <div class="form-group">
+
+          <label for="note">
+            หมายเหตุ
+          </label>
+
+          <textarea
+            id="note"
+            rows="4"
+            placeholder="กรอกรายละเอียดเพิ่มเติม ถ้ามี"
+          ></textarea>
+
+        </div>
+
+
+        <!-- ปุ่มยกเลิกและบันทึก -->
+        <div class="form-actions">
+
+          <button
+            type="button"
+            id="cancelFormButton"
+            class="secondary-button"
+          >
+            ยกเลิก
+          </button>
+
+          <button
+            type="submit"
+            id="saveTransactionButton"
+            class="save-button"
+          >
+            บันทึกข้อมูล
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+        <!-- ==================================================
+         หน้ารายการเคลื่อนไหว
+    =================================================== -->
+    <section id="listPage" class="page">
+
+      <div class="page-heading">
+
+        <div>
+          <p class="small-label">ค้นหาและตรวจสอบข้อมูล</p>
+          <h2>รายการเคลื่อนไหว</h2>
+        </div>
+
+        <div class="page-heading-icon">📋</div>
+
+      </div>
+
+
+      <!-- ช่องค้นหาและตัวกรอง -->
+      <section class="search-card">
+
+        <div class="search-box">
+
+          <span class="search-icon">⌕</span>
+
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="ค้นหารหัส ชื่อกระสุน หรือเลขล็อต"
+            autocomplete="off"
+          >
+
+        </div>
+
+
+        <div class="filter-buttons">
+
+          <button
+            type="button"
+            class="filter-button active"
+            data-filter="ทั้งหมด"
+          >
+            ทั้งหมด
+          </button>
+
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="รับ"
+          >
+            รับ
+          </button>
+
+          <button
+            type="button"
+            class="filter-button"
+            data-filter="จ่าย"
+          >
+            จ่าย
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- รายการรับ–จ่ายทั้งหมด -->
+      <div id="transactionList" class="transaction-list">
+
+        <div class="empty-state">
+          <div class="empty-icon">📋</div>
+          <h3>ยังไม่มีรายการ</h3>
+          <p>รายการรับ–จ่ายจะแสดงในส่วนนี้</p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         หน้ารายละเอียดรายการ
+    =================================================== -->
+    <section id="detailPage" class="page">
+
+      <div class="detail-page-header">
+
+        <button
+          type="button"
+          id="backFromDetailButton"
+          class="back-button"
+          aria-label="ย้อนกลับ"
+        >
+          ←
+        </button>
+
+        <div>
+          <p class="small-label">ข้อมูลรายการที่เลือก</p>
+          <h2>รายละเอียดรายการ</h2>
+        </div>
+
+      </div>
+
+
+      <article class="detail-card">
+
+        <div class="detail-top-row">
+
+          <span
+            id="detailType"
+            class="detail-type-badge"
+          >
+            รับ
+          </span>
+
+          <span
+            id="detailRecordNumber"
+            class="record-number"
+          >
+            รายการเลขที่ -
+          </span>
+
+        </div>
+
+
+        <div class="detail-title-row">
+
+          <div>
+            <h2 id="detailCode">-</h2>
+            <p id="detailName">-</p>
+          </div>
+
+          <div class="detail-ammo-icon">◉</div>
+
+        </div>
+
+
+        <!-- ข้อมูลรายละเอียด -->
+        <div class="detail-information">
+
+          <div class="detail-row">
+            <span>วันที่</span>
+            <strong id="detailDate">-</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>ประเภท</span>
+            <strong id="detailTransactionType">-</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>รหัสชนิดกระสุน</span>
+            <strong id="detailAmmoCode">-</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>ชื่อกระสุน</span>
+            <strong id="detailAmmoName">-</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>ขนาด</span>
+            <strong id="detailAmmoSize">-</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>เลขล็อต</span>
+            <strong id="detailLotNumber">-</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>จำนวน</span>
+            <strong id="detailQuantity">-</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>ผู้บันทึก</span>
+            <strong id="detailRecorder">-</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>หมายเหตุ</span>
+            <strong id="detailNote">-</strong>
+          </div>
+
+        </div>
+
+
+        <!-- ปุ่มจัดการรายการ -->
+        <div class="detail-action-grid">
+
+          <button
+            type="button"
+            id="editTransactionButton"
+            class="detail-action-button edit-button"
+          >
+            <span>✎</span>
+            <strong>แก้ไข</strong>
+          </button>
+
+
+          <button
+            type="button"
+            id="deleteTransactionButton"
+            class="detail-action-button delete-button"
+          >
+            <span>🗑</span>
+            <strong>ลบ</strong>
+          </button>
+
+
+          <button
+            type="button"
+            id="copyTransactionButton"
+            class="detail-action-button copy-button"
+          >
+            <span>📋</span>
+            <strong>คัดลอก</strong>
+          </button>
+
+
+          <button
+            type="button"
+            id="shareTransactionButton"
+            class="detail-action-button share-button"
+          >
+            <span>↗</span>
+            <strong>แชร์</strong>
+          </button>
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- ==================================================
+         หน้าคงคลังกระสุน
+    =================================================== -->
+    <section id="stockPage" class="page">
+
+      <div class="page-heading">
+
+        <div>
+          <p class="small-label">ยอดคงเหลือปัจจุบัน</p>
+          <h2>คงคลังกระสุน</h2>
+        </div>
+
+        <div class="page-heading-icon">📦</div>
+
+      </div>
+
+
+      <!-- เลือกรูปแบบการสรุป -->
+      <div class="stock-tabs">
+
+        <button
+          type="button"
+          class="stock-tab active"
+          data-stock-view="type"
+        >
+          สรุปตามชนิด
+        </button>
+
+        <button
+          type="button"
+          class="stock-tab"
+          data-stock-view="lot"
+        >
+          สรุปตามล็อต
+        </button>
+
+      </div>
+
+
+      <!-- รายการคงคลัง -->
+      <div id="stockList" class="stock-list">
+
+        <div class="empty-state">
+          <div class="empty-icon">📦</div>
+          <h3>ยังไม่มีข้อมูลคงคลัง</h3>
+          <p>บันทึกรายการรับเพื่อเริ่มคำนวณยอดคงเหลือ</p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==================================================
+       เมนูด้านล่าง
+  =================================================== -->
+  <nav class="bottom-navigation">
+
+    <button
+      type="button"
+      class="nav-button active"
+      data-page="homePage"
+    >
+      <span class="nav-icon">⌂</span>
+      <span class="nav-text">หน้าแรก</span>
+    </button>
+
+
+    <button
+      type="button"
+      class="nav-button"
+      data-page="formPage"
+    >
+      <span class="nav-icon">＋</span>
+      <span class="nav-text">รับ–จ่าย</span>
+    </button>
+
+
+    <button
+      type="button"
+      class="nav-button"
+      data-page="listPage"
+    >
+      <span class="nav-icon">☷</span>
+      <span class="nav-text">รายการ</span>
+    </button>
+
+
+    <button
+      type="button"
+      class="nav-button"
+      data-page="stockPage"
+    >
+      <span class="nav-icon">▣</span>
+      <span class="nav-text">คงคลัง</span>
+    </button>
+
+  </nav>
+
+
+  <!-- ข้อความแจ้งเตือน -->
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+  >
+    ดำเนินการเรียบร้อยแล้ว
+  </div>
+
+
+  <!-- กล่องยืนยันการลบ -->
+  <div id="confirmModal" class="modal-overlay">
+
+    <div class="confirm-modal">
+
+      <div class="confirm-icon">⚠️</div>
+
+      <h3>ยืนยันการลบรายการ</h3>
+
+      <p>
+        รายการที่ลบแล้วจะไม่สามารถเรียกคืนได้
+      </p>
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          id="cancelDeleteButton"
+          class="secondary-button"
+        >
+          ยกเลิก
+        </button>
+
+        <button
+          type="button"
+          id="confirmDeleteButton"
+          class="danger-button"
+        >
+          ยืนยันการลบ
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- เชื่อมต่อไฟล์ JavaScript -->
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+
+
+  <!-- ลงทะเบียน Service Worker -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker
+          .register("./sw.js")
+          .then(function () {
+            console.log("Service Worker พร้อมใช้งาน");
+          })
+          .catch(function (error) {
+            console.error(
+              "ไม่สามารถลงทะเบียน Service Worker ได้",
+              error
+            );
+          });
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1651 @@
+/* =========================================================
+   Mango Arty4 Mobile
+   ส่วนที่ 1 : สีพื้นฐาน ส่วนหัว หน้าแรก และแบบฟอร์ม
+========================================================= */
+
+:root {
+  --bg-main: #0d1511;
+  --bg-soft: #142019;
+  --bg-card: #19271f;
+  --bg-card-light: #213128;
+  --bg-input: #111c16;
+
+  --green-main: #35b85a;
+  --green-dark: #208b40;
+  --green-light: #65df83;
+
+  --red-main: #e54848;
+  --red-dark: #a92d2d;
+
+  --blue-main: #2e8fe6;
+  --blue-dark: #1d61ad;
+
+  --orange-main: #ee941b;
+  --orange-dark: #aa5e08;
+
+  --purple-main: #8a4de8;
+  --purple-dark: #5d2ba8;
+
+  --gold-main: #e9ba43;
+  --gold-dark: #a87812;
+
+  --text-main: #f4f7f4;
+  --text-soft: #b8c5bc;
+  --text-muted: #809087;
+
+  --border-main: rgba(255, 255, 255, 0.09);
+  --border-light: rgba(255, 255, 255, 0.15);
+
+  --shadow-card:
+    0 12px 35px rgba(0, 0, 0, 0.28);
+
+  --shadow-button:
+    0 8px 20px rgba(0, 0, 0, 0.22);
+
+  --radius-small: 10px;
+  --radius-medium: 16px;
+  --radius-large: 22px;
+
+  --header-height: 76px;
+  --bottom-nav-height: 76px;
+}
+
+
+/* =========================================================
+   รีเซ็ตค่าเริ่มต้น
+========================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family:
+    "Noto Sans Thai",
+    "Tahoma",
+    "Segoe UI",
+    sans-serif;
+
+  color: var(--text-main);
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(48, 115, 66, 0.24),
+      transparent 35%
+    ),
+    linear-gradient(
+      180deg,
+      #101a14 0%,
+      #09100c 100%
+    );
+
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  color: var(--text-main);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+
+/* =========================================================
+   ส่วนหัวของแอป
+========================================================= */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  min-height: var(--header-height);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding:
+    calc(10px + env(safe-area-inset-top))
+    16px
+    10px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(18, 29, 22, 0.98),
+      rgba(12, 20, 15, 0.96)
+    );
+
+  border-bottom: 1px solid var(--border-main);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.app-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  object-fit: cover;
+
+  border: 1px solid rgba(234, 186, 67, 0.45);
+
+  box-shadow:
+    0 0 0 3px rgba(233, 186, 67, 0.08),
+    0 8px 18px rgba(0, 0, 0, 0.32);
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-text h1 {
+  color: var(--gold-main);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-text p {
+  margin-top: 3px;
+  color: var(--text-soft);
+  font-size: 0.84rem;
+}
+
+.app-status {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 7px 10px;
+
+  color: var(--green-light);
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  background: rgba(43, 174, 82, 0.1);
+  border: 1px solid rgba(70, 208, 111, 0.16);
+  border-radius: 999px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  background: var(--green-light);
+
+  box-shadow:
+    0 0 0 4px rgba(101, 223, 131, 0.1),
+    0 0 10px rgba(101, 223, 131, 0.7);
+}
+
+
+/* =========================================================
+   โครงสร้างเนื้อหาหลัก
+========================================================= */
+
+.app-main {
+  width: 100%;
+  max-width: 760px;
+  min-height: calc(
+    100vh -
+    var(--header-height) -
+    var(--bottom-nav-height)
+  );
+
+  margin: 0 auto;
+
+  padding:
+    18px
+    14px
+    calc(var(--bottom-nav-height) + 26px);
+}
+
+.page {
+  display: none;
+  animation: pageFade 0.22s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.small-label {
+  margin-bottom: 4px;
+
+  color: var(--green-light);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   การ์ดต้อนรับหน้าแรก
+========================================================= */
+
+.welcome-card {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  min-height: 138px;
+  padding: 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(47, 106, 61, 0.9),
+      rgba(21, 48, 30, 0.96)
+    );
+
+  border: 1px solid rgba(112, 220, 139, 0.18);
+  border-radius: var(--radius-large);
+
+  box-shadow: var(--shadow-card);
+}
+
+.welcome-card::before {
+  content: "";
+
+  position: absolute;
+  top: -60px;
+  right: -45px;
+
+  width: 170px;
+  height: 170px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(233, 186, 67, 0.22),
+      transparent 65%
+    );
+}
+
+.welcome-card h2 {
+  position: relative;
+  z-index: 1;
+
+  font-size: 1.55rem;
+  font-weight: 850;
+}
+
+.welcome-card p:last-child {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 8px;
+
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9rem;
+}
+
+.welcome-icon {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: 78px;
+  height: 78px;
+
+  flex-shrink: 0;
+
+  font-size: 2.8rem;
+
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.16),
+      rgba(255, 255, 255, 0.04)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+
+/* =========================================================
+   กล่องสรุปข้อมูล
+========================================================= */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  margin-top: 14px;
+}
+
+.summary-card {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 130px;
+  padding: 16px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  border-radius: var(--radius-medium);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  box-shadow: var(--shadow-card);
+}
+
+.summary-card::after {
+  content: "";
+
+  position: absolute;
+  right: -22px;
+  bottom: -36px;
+
+  width: 90px;
+  height: 90px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.receive-summary {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(39, 157, 72, 0.95),
+      rgba(20, 103, 48, 0.96)
+    );
+}
+
+.issue-summary {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(210, 59, 59, 0.95),
+      rgba(128, 34, 34, 0.96)
+    );
+}
+
+.balance-summary {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(39, 126, 207, 0.96),
+      rgba(24, 74, 132, 0.97)
+    );
+}
+
+.type-summary {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(223, 132, 17, 0.96),
+      rgba(142, 76, 7, 0.97)
+    );
+}
+
+.summary-icon {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  font-size: 1.35rem;
+  font-weight: 900;
+
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 13px;
+}
+
+.summary-card > div:last-child {
+  position: relative;
+  z-index: 1;
+}
+
+.summary-card p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.summary-card h3 {
+  margin-top: 7px;
+
+  font-size: 1.75rem;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.summary-card span {
+  display: inline-block;
+  margin-top: 7px;
+
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.76rem;
+}
+
+
+/* =========================================================
+   ปุ่มหลักหน้าแรก
+========================================================= */
+
+.primary-action-button {
+  width: 100%;
+  min-height: 76px;
+
+  margin-top: 14px;
+  padding: 14px 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--green-main),
+      var(--green-dark)
+    );
+
+  border-radius: var(--radius-medium);
+
+  box-shadow:
+    0 12px 24px rgba(31, 138, 62, 0.28);
+
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease;
+}
+
+.primary-action-button:active {
+  transform: scale(0.98);
+  filter: brightness(0.95);
+}
+
+.primary-action-icon {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  flex-shrink: 0;
+
+  font-size: 1.65rem;
+  font-weight: 900;
+
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 14px;
+}
+
+.primary-action-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.primary-action-text strong {
+  font-size: 1.05rem;
+}
+
+.primary-action-text small {
+  margin-top: 4px;
+
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.77rem;
+}
+
+
+/* =========================================================
+   การ์ดเนื้อหาทั่วไป
+========================================================= */
+
+.content-card,
+.search-card,
+.form-card,
+.detail-card {
+  margin-top: 14px;
+  padding: 16px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(29, 44, 35, 0.98),
+      rgba(20, 32, 25, 0.98)
+    );
+
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-large);
+
+  box-shadow: var(--shadow-card);
+}
+
+.section-heading,
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-heading h2,
+.page-heading h2 {
+  font-size: 1.3rem;
+  font-weight: 850;
+}
+
+.text-button {
+  padding: 8px 10px;
+
+  color: var(--green-light);
+  font-size: 0.78rem;
+  font-weight: 800;
+
+  background: transparent;
+  border-radius: 9px;
+}
+
+.text-button:active {
+  background: rgba(92, 220, 126, 0.08);
+}
+
+.page-heading {
+    margin-bottom: 16px;
+}
+  /* =========================================================
+   Mango Arty4 Mobile
+   ส่วนที่ 2 : รายการ รายละเอียด คงคลัง เมนู และ Responsive
+========================================================= */
+
+
+/* =========================================================
+   ช่องค้นหาและปุ่มกรอง
+========================================================= */
+
+.search-card {
+  padding: 14px;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  z-index: 2;
+
+  color: var(--text-muted);
+  font-size: 1.35rem;
+
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-box input {
+  min-height: 48px;
+  padding: 12px 14px 12px 44px;
+
+  color: var(--text-main);
+  background: var(--bg-input);
+
+  border: 1px solid var(--border-main);
+  border-radius: 12px;
+
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: #67776e;
+}
+
+.search-box input:focus {
+  border-color: rgba(100, 224, 133, 0.65);
+
+  box-shadow:
+    0 0 0 3px rgba(77, 210, 112, 0.1);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+
+  margin-top: 12px;
+}
+
+.filter-button {
+  min-height: 38px;
+  padding: 8px 17px;
+
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  font-weight: 800;
+
+  background: #202e26;
+
+  border: 1px solid var(--border-main);
+  border-radius: 999px;
+}
+
+.filter-button.active {
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--green-main),
+      var(--green-dark)
+    );
+
+  border-color: transparent;
+}
+
+
+/* =========================================================
+   รายการเคลื่อนไหว
+========================================================= */
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-top: 14px;
+}
+
+.transaction-item {
+  position: relative;
+  overflow: hidden;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+
+  padding: 14px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(29, 44, 35, 0.98),
+      rgba(18, 29, 23, 0.98)
+    );
+
+  border: 1px solid var(--border-main);
+  border-radius: 16px;
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.18);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.transaction-item:active {
+  transform: scale(0.985);
+}
+
+.transaction-item.receive {
+  border-left: 4px solid var(--green-main);
+}
+
+.transaction-item.issue {
+  border-left: 4px solid var(--red-main);
+}
+
+.transaction-code {
+  display: grid;
+  place-items: center;
+
+  min-width: 50px;
+  height: 50px;
+  padding: 0 8px;
+
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 900;
+
+  border-radius: 13px;
+}
+
+.transaction-item.receive .transaction-code {
+  background:
+    linear-gradient(
+      145deg,
+      var(--green-main),
+      var(--green-dark)
+    );
+}
+
+.transaction-item.issue .transaction-code {
+  background:
+    linear-gradient(
+      145deg,
+      var(--red-main),
+      var(--red-dark)
+    );
+}
+
+.transaction-main {
+  min-width: 0;
+}
+
+.transaction-main h3 {
+  font-size: 0.93rem;
+  font-weight: 850;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transaction-main p {
+  margin-top: 5px;
+
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.transaction-main small {
+  display: inline-block;
+
+  margin-top: 6px;
+  padding: 4px 8px;
+
+  color: var(--text-soft);
+  font-size: 0.68rem;
+
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 7px;
+}
+
+.transaction-side {
+  text-align: right;
+}
+
+.transaction-side strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.transaction-item.receive .transaction-side strong {
+  color: var(--green-light);
+}
+
+.transaction-item.issue .transaction-side strong {
+  color: #ff7575;
+}
+
+.transaction-side span {
+  display: block;
+  margin-top: 5px;
+
+  color: var(--text-muted);
+  font-size: 0.65rem;
+}
+
+
+/* =========================================================
+   หน้ารายละเอียด
+========================================================= */
+
+.detail-page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 4px;
+}
+
+.back-button {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  color: white;
+  font-size: 1.4rem;
+
+  background: #243229;
+
+  border: 1px solid var(--border-main);
+  border-radius: 13px;
+}
+
+.detail-page-header h2 {
+  font-size: 1.25rem;
+}
+
+.detail-card {
+  padding: 18px;
+}
+
+.detail-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-type-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 58px;
+  min-height: 31px;
+  padding: 5px 12px;
+
+  color: white;
+  font-size: 0.76rem;
+  font-weight: 850;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--green-main),
+      var(--green-dark)
+    );
+
+  border-radius: 9px;
+}
+
+.detail-type-badge.issue {
+  background:
+    linear-gradient(
+      135deg,
+      var(--red-main),
+      var(--red-dark)
+    );
+}
+
+.record-number {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.detail-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+
+  margin-top: 20px;
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid var(--border-main);
+}
+
+.detail-title-row h2 {
+  color: var(--green-light);
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.detail-title-row p {
+  margin-top: 4px;
+
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.detail-ammo-icon {
+  display: grid;
+  place-items: center;
+
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+
+  color: var(--gold-main);
+  font-size: 2.2rem;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(233, 186, 67, 0.18),
+      rgba(233, 186, 67, 0.03)
+    );
+
+  border: 1px solid rgba(233, 186, 67, 0.17);
+  border-radius: 22px;
+}
+
+.detail-information {
+  margin-top: 8px;
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.8fr) minmax(0, 1.2fr);
+  gap: 12px;
+
+  padding: 13px 0;
+
+  border-bottom: 1px solid var(--border-main);
+}
+
+.detail-row span {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.detail-row strong {
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 750;
+
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.detail-action-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+
+  margin-top: 18px;
+}
+
+.detail-action-button {
+  min-height: 76px;
+  padding: 10px 6px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  color: white;
+
+  border-radius: 13px;
+
+  box-shadow: var(--shadow-button);
+}
+
+.detail-action-button span {
+  font-size: 1.25rem;
+}
+
+.detail-action-button strong {
+  font-size: 0.7rem;
+}
+
+.edit-button {
+  background:
+    linear-gradient(
+      145deg,
+      var(--blue-main),
+      var(--blue-dark)
+    );
+}
+
+.delete-button {
+  background:
+    linear-gradient(
+      145deg,
+      var(--red-main),
+      var(--red-dark)
+    );
+}
+
+.copy-button {
+  background:
+    linear-gradient(
+      145deg,
+      var(--orange-main),
+      var(--orange-dark)
+    );
+}
+
+.share-button {
+  background:
+    linear-gradient(
+      145deg,
+      var(--green-main),
+      var(--green-dark)
+    );
+}
+
+.detail-action-button:active {
+  transform: scale(0.96);
+}
+
+
+/* =========================================================
+   หน้าคงคลัง
+========================================================= */
+
+.stock-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+
+  margin-top: 14px;
+  padding: 5px;
+
+  background: #101914;
+  border: 1px solid var(--border-main);
+  border-radius: 14px;
+}
+
+.stock-tab {
+  min-height: 44px;
+  padding: 9px;
+
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  font-weight: 800;
+
+  background: transparent;
+  border-radius: 10px;
+}
+
+.stock-tab.active {
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--purple-main),
+      var(--purple-dark)
+    );
+}
+
+.stock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+
+  margin-top: 14px;
+}
+
+.stock-item {
+  padding: 15px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(29, 44, 35, 0.98),
+      rgba(18, 29, 23, 0.98)
+    );
+
+  border: 1px solid var(--border-main);
+  border-radius: 16px;
+
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.18);
+}
+
+.stock-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.stock-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 0;
+}
+
+.stock-icon {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  color: white;
+  font-weight: 900;
+
+  background:
+    linear-gradient(
+      145deg,
+      var(--green-main),
+      var(--green-dark)
+    );
+
+  border-radius: 12px;
+}
+
+.stock-info {
+  min-width: 0;
+}
+
+.stock-info h3 {
+  color: var(--green-light);
+  font-size: 1rem;
+}
+
+.stock-info p {
+  margin-top: 4px;
+
+  color: var(--text-muted);
+  font-size: 0.75rem;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stock-amount {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.stock-amount span {
+  display: block;
+
+  color: var(--text-muted);
+  font-size: 0.66rem;
+}
+
+.stock-amount strong {
+  display: block;
+  margin-top: 3px;
+
+  color: var(--green-light);
+  font-size: 1.18rem;
+}
+
+.stock-progress {
+  height: 7px;
+  margin-top: 13px;
+
+  overflow: hidden;
+
+  background: #0c140f;
+  border-radius: 999px;
+}
+
+.stock-progress-bar {
+  height: 100%;
+  width: 0%;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--green-main),
+      var(--green-light)
+    );
+
+  border-radius: inherit;
+
+  transition: width 0.35s ease;
+}
+
+
+/* =========================================================
+   เมนูด้านล่าง
+========================================================= */
+
+.bottom-navigation {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 120;
+
+  width: 100%;
+  max-width: 760px;
+  min-height: var(--bottom-nav-height);
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  padding:
+    8px
+    8px
+    calc(8px + env(safe-area-inset-bottom));
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(23, 35, 28, 0.98),
+      rgba(12, 20, 15, 0.99)
+    );
+
+  border-top: 1px solid var(--border-main);
+
+  transform: translateX(-50%);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nav-button {
+  position: relative;
+
+  min-height: 55px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  color: #78877f;
+
+  background: transparent;
+  border-radius: 14px;
+
+  transition:
+    color 0.18s ease,
+    background 0.18s ease;
+}
+
+.nav-button.active {
+  color: var(--green-light);
+  background: rgba(71, 202, 106, 0.08);
+}
+
+.nav-button.active::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+
+  width: 24px;
+  height: 3px;
+
+  background: var(--green-main);
+  border-radius: 0 0 5px 5px;
+
+  transform: translateX(-50%);
+}
+
+.nav-icon {
+  font-size: 1.28rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.nav-text {
+  font-size: 0.66rem;
+  font-weight: 750;
+}
+
+
+/* =========================================================
+   กล่องแจ้งเตือน
+========================================================= */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bottom-nav-height) + 18px);
+  z-index: 300;
+
+  width: calc(100% - 32px);
+  max-width: 430px;
+
+  padding: 13px 16px;
+
+  color: white;
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-align: center;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(44, 166, 76, 0.98),
+      rgba(26, 112, 51, 0.98)
+    );
+
+  border: 1px solid rgba(117, 231, 146, 0.2);
+  border-radius: 13px;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.36);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transform: translate(-50%, 20px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast.error {
+  background:
+    linear-gradient(
+      135deg,
+      var(--red-main),
+      var(--red-dark)
+    );
+}
+
+
+/* =========================================================
+   กล่องยืนยันการลบ
+========================================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 22px;
+
+  background: rgba(0, 0, 0, 0.7);
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.confirm-modal {
+  width: 100%;
+  max-width: 390px;
+
+  padding: 24px;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      145deg,
+      #213128,
+      #141f19
+    );
+
+  border: 1px solid var(--border-light);
+  border-radius: 22px;
+
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5);
+
+  animation: modalAppear 0.22s ease;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.confirm-icon {
+  margin-bottom: 12px;
+  font-size: 2.8rem;
+}
+
+.confirm-modal h3 {
+  font-size: 1.18rem;
+}
+
+.confirm-modal p {
+  margin-top: 9px;
+
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+
+/* =========================================================
+   ปรับสำหรับหน้าจอมือถือขนาดเล็ก
+========================================================= */
+
+@media (max-width: 400px) {
+  .app-header {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .app-logo {
+    width: 43px;
+    height: 43px;
+  }
+
+  .brand-text h1 {
+    font-size: 1.08rem;
+  }
+
+  .brand-text p {
+    font-size: 0.75rem;
+  }
+
+  .app-status {
+    padding: 6px 8px;
+    font-size: 0.64rem;
+  }
+
+  .app-main {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .welcome-card {
+    min-height: 126px;
+    padding: 18px;
+  }
+
+  .welcome-card h2 {
+    font-size: 1.3rem;
+  }
+
+  .welcome-icon {
+    width: 64px;
+    height: 64px;
+    font-size: 2.2rem;
+  }
+
+  .summary-grid {
+    gap: 9px;
+  }
+
+  .summary-card {
+    min-height: 118px;
+    padding: 13px;
+    gap: 8px;
+  }
+
+  .summary-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.05rem;
+  }
+
+  .summary-card h3 {
+    font-size: 1.48rem;
+  }
+
+  .detail-action-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-action-button {
+    min-height: 64px;
+    flex-direction: row;
+  }
+
+  .detail-row {
+    grid-template-columns: 95px 1fr;
+  }
+}
+
+
+/* =========================================================
+   ปรับสำหรับแท็บเล็ตหรือหน้าจอใหญ่
+========================================================= */
+
+@media (min-width: 700px) {
+  .app-main {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .welcome-card {
+    padding: 27px;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .summary-card {
+    min-height: 145px;
+  }
+
+  .form-card {
+    padding: 24px;
+  }
+
+  .transaction-list {
+    gap: 12px;
+  }
+}
+
+
+/* =========================================================
+   ป้องกันข้อความล้นและช่วยการใช้งาน
+========================================================= */
+
+.brand-text,
+.transaction-main,
+.stock-info,
+.detail-row strong {
+  min-width: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--green-light);
+  outline-offset: 2px;
+}
