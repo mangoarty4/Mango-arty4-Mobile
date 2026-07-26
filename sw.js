@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "mango-arty4-cache-v2";
+const CACHE_NAME = "mango-arty4-cache-v3";
 
 const APP_FILES = [
   "./",

@@ -1649,3 +1649,32 @@ textarea:focus-visible {
   outline: 2px solid var(--green-light);
   outline-offset: 2px;
 }
+/* แก้สีช่องกรอกบนมือถือ */
+.form-group input,
+.form-group select,
+.form-group textarea,
+.search-box input,
+.input-with-icon input,
+.quantity-control input {
+  color: #111111 !important;
+  background-color: #ffffff !important;
+  -webkit-text-fill-color: #111111 !important;
+  caret-color: #111111;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder,
+.search-box input::placeholder {
+  color: #777777 !important;
+  opacity: 1;
+}
+
+.form-group select option {
+  color: #111111;
+  background-color: #ffffff;
+}
+
+/* แก้วันที่บน Android/Chrome */
+input[type="date"] {
+  color-scheme: light;
+}
